@@ -5,7 +5,7 @@
     <a href="https://pypi.org/project/powermanim/"><img alt="PyPi" src=https://img.shields.io/pypi/dm/powermanim></a>
     <a href="https://github.com/lucmos/powermanim/actions/workflows/publish.yml"><img alt="CI" src=https://github.com/lucmos/powermanim/actions/workflows/publish.yml/badge.svg?event=release></a>
     <a href="https://lucmos.github.io/powermanim"><img alt="Docs" src=https://img.shields.io/github/deployments/lucmos/powermanim/github-pages?label=docs></a>
-    <a href="https://black.readthedocs.io/en/stable/"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-000000.svg"></a>
+    <a href="https://docs.astral.sh/ruff/"><img alt="Code style: ruff" src="https://img.shields.io/badge/code%20style-ruff-000000.svg"></a>
 </p>
 
 
@@ -31,8 +31,9 @@ Setup the development environment:
 ```bash
 git clone git@github.com:lucmos/powermanim.git
 cd powermanim
-conda env create -f env.yaml
-conda activate powermanim
+uv venv
+source .venv/bin/activate
+uv pip install -e .[dev]
 pre-commit install
 ```
 

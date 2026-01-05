@@ -1,5 +1,3 @@
-import typing as T
-
 from manim import *
 
 from powermanim import ArrangedBullets, GroupActivable, MathBullet, VAutoActivable
@@ -8,7 +6,7 @@ from powermanim import ArrangedBullets, GroupActivable, MathBullet, VAutoActivab
 class BulletList(GroupActivable):
     def __init__(
         self,
-        *rows: T.Union[MathBullet, Tex, Text],
+        *rows: MathBullet | Tex | Text,
         line_spacing: float = MED_LARGE_BUFF * 1.5,
         line_spacing_decay: float = 1.0,  # TODO: in the next version, change default to 0.65
         indent_buff: float = MED_LARGE_BUFF * 1.5,

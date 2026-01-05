@@ -1,5 +1,3 @@
-import typing as T
-
 from manim import *
 
 
@@ -8,9 +6,9 @@ class MathBullet(MathTex):
         self,
         *text: str,
         level: int = 0,
-        group: T.Optional[int] = None,
-        adjustment: T.Optional[T.Union[float, T.Sequence[float]]] = 0.0,
-        symbol: T.Optional[str] = r"\bullet",
+        group: int | None = None,
+        adjustment: float | list[float] | None = 0.0,
+        symbol: str | None = r"\bullet",
         autoplace: bool = True,
         **kwargs,
     ):
@@ -23,6 +21,7 @@ class MathBullet(MathTex):
             adjustment: The adjustment of the bullet.
             symbol: The symbol to be displayed as the bullet.
             autoplace: Whether to automatically place the bullet point.
+            **kwargs: Additional keyword arguments forwarded to ``MathTex``.
         """
         self.level = level
         self.adjustment = adjustment
@@ -50,9 +49,9 @@ class MathBullet(MathTex):
         Args:
             indent_buff: The spacing between the bullet and the text.
         """
-        self.shift(LEFT * indent_buff * self.intend_level)
+        self.shift(LEFT * indent_buff * self.level)
 
-    def adjust(self, adjustment: T.Optional[T.Union[float, T.Sequence[float]]] = None):
+    def adjust(self, adjustment: float | list[float] | None = None):
         """Adjust the bullet point.
 
         Args:
@@ -68,9 +67,9 @@ class Bullet(MathBullet):
         self,
         *text: str,
         level: int = 0,
-        group: T.Optional[int] = None,
-        adjustment: T.Optional[T.Union[float, T.Sequence[float]]] = 0.0,
-        symbol: T.Optional[str] = r"$\bullet$",
+        group: int | None = None,
+        adjustment: float | list[float] | None = 0.0,
+        symbol: str | None = r"$\bullet$",
         force_inline: bool = False,
         arg_separator="",
         tex_environment="center",
@@ -95,10 +94,10 @@ class Bullet(MathBullet):
 
 
 class ArrangedBullets(VGroup):
-    def arrange_rows(self, rows: T.Iterable[MathBullet]):
+    def arrange_rows(self, rows: list[MathBullet]):
         reference_row, *remaining_rows = VGroup(*rows).arrange(DOWN, aligned_edge=LEFT, buff=0)
 
-        remaining_rows: T.Sequence[MathBullet]
+        remaining_rows: list[MathBullet]
         for bullet in remaining_rows:
             current_spacing = self.line_spacing * (self.line_spacing_decay**bullet.level)
 
@@ -126,7 +125,7 @@ class ArrangedBullets(VGroup):
 
     def __init__(
         self,
-        *rows: T.Union[MathBullet, Bullet, MathTex, Tex, Text, str],
+        *rows: MathBullet | Bullet | MathTex | Tex | Text | str,
         line_spacing: float = MED_LARGE_BUFF * 1.5,
         line_spacing_decay: float = 1.0,
         indent_buff: float = MED_LARGE_BUFF * 1.5,
@@ -146,7 +145,7 @@ class ArrangedBullets(VGroup):
         self.indent_buff = indent_buff
         self.left_buff = left_buff
 
-        rows: T.Sequence[T.Union[MathBullet, Bullet, MathTex, Tex, Text]] = [
+        rows: list[MathBullet | Bullet | MathTex | Tex | Text] = [
             (Bullet(row) if isinstance(row, str) else row) for row in rows
         ]
 

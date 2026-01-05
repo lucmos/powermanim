@@ -1,3 +1,56 @@
+
+
+[project]
+name = "powermanim"
+description = "Manim extension with custom components, layouts and slide templates aimed to ease the development of live presentations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Luca Moschella", email = "luca.moschella94@gmail.com" }]
+keywords = ["python"]
+dynamic = ["version"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/lucmos/powermanim"
+
+[project.optional-dependencies]
+docs = ["mkdocs", "mkdocs-material", "mike"]
+test = ["pytest", "pytest-cov"]
+dev = [
+    "pre-commit",
+    "ruff",
+    "bandit",
+    "pytest",
+    "pytest-cov",
+    "mkdocs",
+    "mkdocs-material",
+    "mike",
+    "manim>=0.19",
+]
+
+[build-system]
+requires = ["setuptools", "wheel", "setuptools_scm[toml]"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools-git-versioning]
+enabled = true
+
+[tool.uv.sources]
+powermanim = { workspace = true }
+
+[tool.setuptools]
+zip-safe = false
+include-package-data = true
+package-dir = { "" = "src" }
+script-files = ["src/powermanim/scripts/build_anims"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.md"]
+
 [tool.pytest.ini_options]
 minversion = "6.2"
 addopts = "-ra"
@@ -11,33 +64,32 @@ exclude_lines = [
     "if __name__ == .__main__.:",
 ]
 
-[tool.black]
+[tool.ruff]
 line-length = 120
-include = '\.pyi?$'
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "D", "I"]
+ignore = [
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106",
+    "D107",
+    "F403",
+    "F405",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-third-party = ["numpy", "pytest", "wandb", "torch"]
+known-first-party = ["powermanim"]
 
 [tool.mypy]
-files= ["src/**/*.py", "test/*.py"]
+files = ["src/**/*.py", "test/*.py"]
 ignore_missing_imports = true
-
-[tool.isort]
-profile = 'black'
-line_length = 120
-known_third_party = ["numpy", "pytest", "wandb", "torch"]
-known_first_party = ["nn_core"]
-known_local_folder = "powermanim"
-
-[tool.pydocstyle]
-convention = 'google'
-# ignore all missing docs errors
-add-ignore = ['D100', 'D101', 'D102', 'D103', 'D104', 'D105', 'D106', 'D107']
-
-[tool.bandit]
-skips = ["B101"]
-
-[tool.setuptools_scm]
-write_to = "src/powermanim/_version.py"
-write_to_template = '__version__ = "{version}"'
-
-[build-system]
-requires = ["setuptools==67.6.0", "wheel", "setuptools_scm[toml]>=7.1.0"]
-build-backend = "setuptools.build_meta"

@@ -1,5 +1,5 @@
 import abc
-from typing import Any, Sequence, Type
+from typing import Any
 
 from manim import *
 
@@ -13,7 +13,7 @@ QUALITY2RES = {
 
 
 class ShowcaseMeta(abc.ABCMeta):
-    showcase_scenes: Sequence[Type[Scene]] = []
+    showcase_scenes: list[type[Scene]] = []
 
     def __new__(cls, clsname, bases, attrs):
         newclass = super().__new__(cls, clsname, bases, attrs)
@@ -25,5 +25,5 @@ class ShowcaseMeta(abc.ABCMeta):
 class ShowcaseScene(Scene, metaclass=ShowcaseMeta):
     @staticmethod
     @abc.abstractmethod
-    def showcasing(self) -> Type[Any]:
+    def showcasing(self) -> type[Any]:
         pass
