@@ -1,16 +1,15 @@
 import itertools
-from typing import Iterable, Sequence
 
-from manim import ManimColor as Color
 from manim import *
+from manim import ManimColor as Color
 
 
 class ChartBars(VGroup):
     def __init__(
         self,
         axes,
-        values: Sequence[float | int],
-        xs: Sequence[float] | None = None,
+        values: list[float | int],
+        xs: list[float] | None = None,
         width_ratio: float = 1.0,
         offset: float = 0.5,
         fill_color: Color = BLUE,
@@ -61,7 +60,7 @@ class ChartBars(VGroup):
         self.xs = xs
         self.set_values(values)
 
-    def set_values(self, values: Iterable[float | int]):
+    def set_values(self, values: list[float | int]):
         y_unit = self.axes.y_axis.get_unit_size()
         for rect, value in zip(self, values):
             new_height = value * y_unit

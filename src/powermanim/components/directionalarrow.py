@@ -1,14 +1,12 @@
-import typing as tp
-
 from manim import *
 
 
 class DirectionalArrow(Arrow):
     def __init__(
         self,
-        start: tp.Union[VMobject, np.ndarray],
-        end: tp.Union[VMobject, np.ndarray],
-        direction: tp.Optional[np.ndarray] = None,
+        start: VMobject | np.ndarray,
+        end: VMobject | np.ndarray,
+        direction: np.ndarray | None = None,
         stroke_width: float = 6,
         buff: float = MED_SMALL_BUFF,
         max_tip_length_to_length_ratio: float = 0.25,
@@ -20,13 +18,14 @@ class DirectionalArrow(Arrow):
         If the direction is not given, it will be estimated from the start and end points.
 
         Args:
-            start (tp.Union[VMobject, np.ndarray]): The start point of the arrow.
-            end (tp.Union[VMobject, np.ndarray]): The end point of the arrow.
-            direction (tp.Optional[np.ndarray], optional): The forced direction of the arrow. Defaults to None.
+            start (VMobject | np.ndarray): The start point of the arrow.
+            end (VMobject | np.ndarray): The end point of the arrow.
+            direction (np.ndarray | None, optional): The forced direction of the arrow. Defaults to None.
             stroke_width (float, optional): The width of the arrow. Defaults to 6.
             buff (float, optional): The buffer between the start and end points. Defaults to MED_SMALL_BUFF.
             max_tip_length_to_length_ratio (float, optional): The maximum tip length to length ratio. Defaults to 0.25.
             max_stroke_width_to_length_ratio (float, optional): The maximum stroke width to length ratio. Defaults to 5.
+            **kwargs: Additional keyword arguments forwarded to ``Arrow``.
         """
         reference_arrow = Arrow(start, end, buff=buff)
         start = reference_arrow.get_start()

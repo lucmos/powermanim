@@ -1,5 +1,5 @@
-from manim import ManimColor as Color
 from manim import *
+from manim import ManimColor as Color
 
 
 class SectionTitle(VGroup):

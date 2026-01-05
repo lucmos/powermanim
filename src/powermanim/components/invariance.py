@@ -1,5 +1,4 @@
-from typing import Tuple
-
+import numpy as np
 from manim import *
 from scipy.stats import ortho_group
 
@@ -40,7 +39,12 @@ class Invariance(VGroup):
 
         super().__init__(self.axis, *self.dots)
 
-    def transformation_anim(self, transformation: np.ndarray, bias: np.ndarray = 0, run_time: float = 1.0):
+    def transformation_anim(
+        self,
+        transformation: np.ndarray,
+        bias: np.ndarray = 0,
+        run_time: float = 1.0,
+    ):
         self.points_coords = self.axis.coords_to_point(np.matmul(self.points_coords_orig, transformation) + bias)
 
         return AnimationGroup(
@@ -53,7 +57,9 @@ class Invariance(VGroup):
         random_ortho[:2, :2] = ortho_group.rvs(2)
         return random_ortho
 
-    def radii_anim(self, point_indices, line_overshoot: float = 1.25, run_time=1.0) -> Tuple[Animation, List[Line]]:
+    def radii_anim(
+        self, point_indices, line_overshoot: float = 1.25, run_time: float = 1.0
+    ) -> tuple[Animation, list[Line]]:
         lines = []
         for point_index in point_indices:
             point = self.axis.p2c(self.points_coords[point_index])

@@ -13,7 +13,7 @@ class ActivableMobject(Group):
         start_active: bool = False,
         activation_anim_run_time: float = 1.0,
         deactivation_anim_run_time: float = 1.0,
-        group: T.Optional[int] = None,
+        group: int | None = None,
     ) -> None:
         self.is_active = start_active
         self.activation_anim_run_time = activation_anim_run_time
@@ -66,7 +66,7 @@ class VActivable(ActivableMobject):
         start_active: bool = False,
         activation_anim_run_time: float = 1.0,
         deactivation_anim_run_time: float = 1.0,
-        group: T.Optional[int] = None,
+        group: int | None = None,
     ) -> None:
         self.active_stroke_opacities = [x.stroke_opacity for x in active_vmobject.get_family()]
         self.active_fill_opacities = [x.fill_opacity for x in active_vmobject.get_family()]
@@ -108,16 +108,16 @@ class VAutoActivable(VActivable):
     def __init__(
         self,
         vmobject: VMobject,
-        active_fill_opacity: T.Optional[float] = 1.0,
-        active_stroke_opacity: T.Optional[float] = 1.0,
-        inactive_fill_opacity: T.Optional[float] = 0.35,
-        inactive_stroke_opacity: T.Optional[float] = 0.35,
-        scale_active: T.Optional[float] = 1.1,
+        active_fill_opacity: float | None = 1.0,
+        active_stroke_opacity: float | None = 1.0,
+        inactive_fill_opacity: float | None = 0.35,
+        inactive_stroke_opacity: float | None = 0.35,
+        scale_active: float | None = 1.1,
         scale_about_point=None,
         scale_about_edge=LEFT,
         activation_anim_run_time: float = 1,
         deactivation_anim_run_time: float = 1,
-        group: T.Optional[int] = None,
+        group: int | None = None,
     ) -> None:
         """Activable component that automatically creates the active and inactive VMobjects.
 
@@ -169,14 +169,14 @@ class ImageAutoActivable(ActivableMobject):
     def __init__(
         self,
         vmobject: Mobject,
-        active_opacity: T.Optional[float] = 1.0,
-        inactive_opacity: T.Optional[float] = 0.35,
-        scale_active: T.Optional[float] = 1.1,
+        active_opacity: float | None = 1.0,
+        inactive_opacity: float | None = 0.35,
+        scale_active: float | None = 1.1,
         scale_about_point=None,
         scale_about_edge=ORIGIN,
         activation_anim_run_time: float = 1.0,
         deactivation_anim_run_time: float = 1.0,
-        group: T.Optional[int] = None,
+        group: int | None = None,
     ) -> None:
         """Activable component that automatically creates the active and inactive Mobjects.
 
@@ -249,7 +249,7 @@ class GroupActivable(Group):
 
         self.anim_lag_ratio = anim_lag_ratio
 
-        self.previously_active_idxs = []
+        self.previously_active_idxs: list[int] = []
         self.actived = 0
 
         # Resolve groups
@@ -259,7 +259,7 @@ class GroupActivable(Group):
         if (None in groups) and len(set(groups)) != 1:
             raise ValueError("The groups must be specified for all or no bullets at all.")
 
-        self.group2items: Dict[int, T.Set[ActivableMobject]] = defaultdict(set)
+        self.group2items: dict[int, set[ActivableMobject]] = defaultdict(set)
         for i, obj in enumerate(self.submobjects):
             group = obj.group
             if group is None:
@@ -270,7 +270,7 @@ class GroupActivable(Group):
     def ngroups(self) -> int:
         return len(self.group2items)
 
-    def activate(self, indices: T.Union[int, T.Sequence[int]]) -> AnimationGroup:
+    def activate(self, indices: int | list[int]) -> AnimationGroup:
         """Activates the submobjects in the given indices in the scene.
 
         Args:
